@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b2e">
+<title>أنيس — أنيس المسلم</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #0b3b2e;
+    color: #f6efdf;
+    direction: rtl;
+    line-height: 1.9;
+    font-size: 17px;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  #app { padding-bottom: 40px; }
+  .view { animation: fade .22s ease; }
+  @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+
+  /* شاشة الفتح */
+  #splash {
+    position: fixed; inset: 0; z-index: 50;
+    background: #071b15;
+    transition: opacity .55s ease, visibility .55s ease;
+  }
+  #splash.gone { opacity: 0; visibility: hidden; }
+  #splash img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #splash .shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(4,16,12,.55) 0%, rgba(4,16,12,.15) 35%, rgba(4,16,12,.75) 72%, rgba(4,16,12,.96) 100%);
+  }
+  #splash .sp-txt {
+    position: absolute; right: 0; left: 0; bottom: 12%;
+    text-align: center; padding: 0 24px;
+  }
+  #splash .sp-name {
+    font-size: 19px; letter-spacing: .2px; color: #f4e8cd;
+    text-shadow: 0 2px 12px rgba(0,0,0,.7);
+  }
+  #splash .sp-app {
+    font-size: 44px; font-weight: 800; margin: 10px 0 4px;
+    color: #f7e9c8; text-shadow: 0 3px 18px rgba(0,0,0,.75);
+  }
+  #splash .sp-line { width: 64px; height: 2px; background: #d9b775; margin: 14px auto; opacity: .9; }
+  #splash .sp-sub { font-size: 15px; color: #e6dcc6; opacity: .92; }
+
+  /* الرئيسية */
+  .hero { position: relative; height: 46vh; min-height: 300px; overflow: hidden; }
+  .hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-ov {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(6,26,20,.97) 0%, rgba(6,26,20,.55) 38%, rgba(6,26,20,.05) 70%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 18px 20px 20px;
+  }
+  .hero-name { font-size: 16px; color: #f0e3c6; opacity: .95; }
+  .hero-app { font-size: 40px; font-weight: 800; color: #f9eecf; line-height: 1.25; }
+  .hero-sub { font-size: 15px; color: #dcd0b6; }
+
+  .home-quote {
+    margin: 18px 16px 6px; padding: 16px 18px;
+    border: 1px solid rgba(217,183,117,.4); border-radius: 16px;
+    background: rgba(217,183,117,.07); text-align: center;
+  }
+  .hq-t { font-size: 19px; color: #f4e9cf; }
+  .hq-s { font-size: 13px; color: #d9b775; margin-top: 4px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; }
+  .card {
+    background: #f8f1e2; border-radius: 18px; padding: 16px 14px;
+    color: #123328; box-shadow: 0 6px 18px rgba(0,0,0,.18);
+    min-height: 128px; display: flex; flex-direction: column;
+  }
+  .card:active { transform: scale(.985); }
+  .card-ic { font-size: 20px; color: #a8843f; line-height: 1; }
+  .card-t { font-size: 16px; font-weight: 700; margin: 8px 0 4px; line-height: 1.45; }
+  .card-d { font-size: 12.5px; color: #5b6b60; line-height: 1.6; }
+
+  .foot { padding: 26px 20px 10px; text-align: center; }
+  .foot-1 { font-size: 15px; color: #d9b775; font-weight: 700; }
+  .foot-2 { font-size: 13px; color: #cfc4ac; margin-top: 4px; }
+  .foot-3 { font-size: 12px; color: #8fa79a; margin-top: 6px; }
+
+  /* الهيدر */
+  .hdr {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px; background: rgba(7,27,21,.96);
+    border-bottom: 1px solid rgba(217,183,117,.22);
+    backdrop-filter: blur(6px);
+  }
+  .back {
+    background: rgba(217,183,117,.14); color: #f2e6cb; border: 0;
+    width: 38px; height: 38px; border-radius: 12px; font-size: 26px; line-height: 1;
+    padding: 0 0 6px;
+  }
+  .hdr-h { font-size: 17px; font-weight: 700; color: #f8efd8; line-height: 1.3; }
+  .hdr-s { font-size: 12px; color: #b9ad93; }
+
+  .intro {
+    padding: 14px 18px 4px; font-size: 14.5px; color: #cfd8cc; line-height: 1.95;
+  }
+  .grp-h {
+    margin: 22px 16px 6px; padding: 10px 14px;
+    background: rgba(217,183,117,.13); border-radius: 12px;
+    color: #f2e2bd; font-weight: 700; font-size: 16px;
+    border-right: 3px solid #d9b775;
+  }
+  .grp-n { padding: 6px 18px 2px; font-size: 12.5px; color: #a9b7ac; }
+  .it {
+    margin: 12px 16px; padding: 16px 16px 14px;
+    background: #f8f1e2; color: #14342a; border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.16);
+  }
+  .it-t { font-size: 16.5px; font-weight: 700; color: #0f3d2e; margin-bottom: 6px; }
+  .it-w { font-size: 13px; color: #6b7a6e; margin-bottom: 8px; line-height: 1.8; }
+  .para { font-size: 15.5px; line-height: 2.05; color: #1b3a30; }
+  .it-d { margin-top: 10px; font-size: 13.5px; color: #7a5f28; line-height: 1.85; border-top: 1px dashed rgba(122,95,40,.35); padding-top: 8px; }
+  .it-s { margin-top: 8px; font-size: 12px; color: #8a7a5a; }
+
+  /* كارت زاد */
+  .zad {
+    display: block; margin: 18px 16px; padding: 18px;
+    border-radius: 20px; color: #123328;
+    background: linear-gradient(135deg, #e9cf95 0%, #d9b775 55%, #c8a25c 100%);
+    box-shadow: 0 8px 22px rgba(0,0,0,.25);
+  }
+  .zad-top { display: flex; justify-content: space-between; align-items: center; }
+  .zad-badge {
+    font-size: 22px; font-weight: 800; color: #0d3a2b;
+    background: rgba(255,255,255,.45); border-radius: 12px; padding: 2px 14px;
+  }
+  .zad-arrow { font-size: 20px; color: #0d3a2b; }
+  .zad-t { font-size: 17px; font-weight: 800; margin: 10px 0 4px; color: #0d3a2b; }
+  .zad-d { font-size: 13.5px; line-height: 1.85; color: #26493b; }
+  .zad-btn {
+    margin-top: 12px; text-align: center; padding: 11px;
+    background: #0d3a2b; color: #f6e9c8; border-radius: 12px;
+    font-weight: 700; font-size: 15px;
+  }
+
+  /* الكروت */
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px; }
+  .cthumb { border-radius: 14px; overflow: hidden; box-shadow: 0 5px 14px rgba(0,0,0,.28); }
+  .ccv { width: 100%; display: block; }
+  .cbig { padding: 14px 16px; }
+  .ccv.big { width: 100%; border-radius: 16px; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+  .acts { display: flex; gap: 10px; padding: 6px 16px 4px; }
+  .btn {
+    flex: 1; padding: 13px; border: 0; border-radius: 14px;
+    background: #d9b775; color: #10301f; font-size: 15px; font-weight: 700;
+  }
+  .btn.ghost { background: rgba(217,183,117,.16); color: #f2e6cb; border: 1px solid rgba(217,183,117,.45); }
+  .btn.bigbtn { margin: 16px; width: calc(100% - 32px); padding: 18px; font-size: 18px; }
+  .cnav { display: flex; gap: 10px; padding: 8px 16px; }
+
+  /* الخلفيات */
+  .wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px; }
+  .wthumb { border-radius: 14px; overflow: hidden; background: #08221a; box-shadow: 0 5px 14px rgba(0,0,0,.3); }
+  .wcv { width: 100%; display: block; }
+  .wname { font-size: 12.5px; padding: 8px 10px; color: #e4d7ba; text-align: center; }
+  .ccv.big.wall { border-radius: 18px; }
+
+  /* القبلة */
+  .dial {
+    position: relative; width: min(78vw, 320px); height: min(78vw, 320px);
+    margin: 26px auto 10px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #12503c 0%, #08281f 70%);
+    border: 3px solid rgba(217,183,117,.55);
+    box-shadow: 0 12px 30px rgba(0,0,0,.4), inset 0 0 40px rgba(0,0,0,.45);
+  }
+  .dial-ring { position: absolute; inset: 0; }
+  .tick {
+    position: absolute; top: 6px; left: 50%; width: 2px; height: 12px;
+    background: rgba(217,183,117,.6); transform-origin: 50% calc(min(78vw, 320px) / 2 - 6px);
+    margin-left: -1px;
+  }
+  .dial-n, .dial-e, .dial-s, .dial-w {
+    position: absolute; font-size: 15px; font-weight: 700; color: #e8d9b4;
+  }
+  .dial-n { top: 12px; left: 50%; transform: translateX(-50%); color: #d9b775; }
+  .dial-s { bottom: 12px; left: 50%; transform: translateX(-50%); }
+  .dial-e { right: 14px; top: 50%; transform: translateY(-50%); }
+  .dial-w { left: 14px; top: 50%; transform: translateY(-50%); }
+  .needle {
+    position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+    transform-origin: 0 0; transition: transform .12s linear;
+  }
+  .needle-in {
+    position: absolute; left: -13px; top: calc(-1 * (min(78vw, 320px) / 2 - 34px));
+    width: 26px; height: calc(min(78vw, 320px) / 2 - 34px);
+    background: linear-gradient(to top, rgba(217,183,117,.25), #d9b775);
+    clip-path: polygon(50% 0%, 100% 82%, 50% 100%, 0% 82%);
+    border-radius: 4px;
+  }
+  .qinfo { text-align: center; padding: 10px 16px 2px; }
+  .qi-b { font-size: 19px; font-weight: 700; color: #f5e9cb; }
+  .qi-s { font-size: 13.5px; color: #b9c8bb; margin-top: 4px; }
+  .sel {
+    display: block; width: calc(100% - 32px); margin: 16px;
+    padding: 14px; border-radius: 14px; border: 1px solid rgba(217,183,117,.45);
+    background: #0f3a2c; color: #f2e6cb; font-size: 16px;
+  }
+  .note { margin: 14px 16px 24px; font-size: 12.5px; color: #a4b3a8; line-height: 1.9; }
+  .aud { width: calc(100% - 32px); margin: 10px 16px; }
+
+  /* المكتبة */
+  .bstate { font-size: 15px; font-weight: 700; color: #a8843f; width: 22px; text-align: center; }
+  .bstate.on { color: #2f6b4f; }
+  .dlbar { height: 10px; margin: 6px 16px 0; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .dlfill { height: 100%; width: 0%; background: #d9b775; transition: width .2s; }
+  .dlmsg { padding: 10px 18px; font-size: 13px; color: #c9d6cb; line-height: 1.9; }
+  .blist { padding: 12px 16px; }
+  .bitem {
+    display: flex; align-items: center; gap: 12px;
+    background: #f8f1e2; color: #14342a; border-radius: 16px;
+    padding: 14px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  }
+  .bnum {
+    width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%;
+    background: #0f3d2e; color: #e8d6a8; font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btx { flex: 1; }
+  .bt { font-size: 15.5px; font-weight: 700; line-height: 1.5; }
+  .bd { font-size: 12px; color: #6b7a6e; margin-top: 3px; }
+  .bgo { color: #a8843f; font-size: 22px; }
+  .rstage { padding: 10px 12px; text-align: center; }
+  .rcv { max-width: 100%; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.35); background: #fff; }
+  .rnav { display: flex; align-items: center; gap: 8px; padding: 8px 16px; }
+  .rnav .btn { padding: 11px 14px; }
+  .rinfo { flex: 1; text-align: center; font-size: 13px; color: #d6c9ac; }
+  .widebtn { display: block; width: calc(100% - 32px); margin: 4px 16px 10px; }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; padding: 10px 16px 24px; }
+  .pnum { padding: 10px 0; border-radius: 10px; border: 1px solid rgba(217,183,117,.4); background: rgba(217,183,117,.12); color: #f2e6cb; font-size: 13px; }
+
+  /* الأذكار */
+  .alist { padding: 4px 16px; }
+  .acard2 {
+    background: #f8f1e2; color: #14342a; border-radius: 16px;
+    padding: 16px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.16);
+    transition: background .2s, opacity .2s;
+  }
+  .acard2.done { background: #e9f0e4; opacity: .72; }
+  .a2top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .a2t { font-size: 16px; font-weight: 700; color: #0f3d2e; line-height: 1.5; }
+  .a2n { flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: #7a5f28; background: rgba(217,183,117,.35); border-radius: 10px; padding: 3px 9px; }
+  .a2body { font-size: 16px; line-height: 2.1; margin-top: 10px; color: #1b3a30; }
+  .a2src { font-size: 12px; color: #8a7a5a; margin-top: 8px; }
+  .a2btn {
+    width: 100%; margin-top: 12px; padding: 11px; border: 0; border-radius: 12px;
+    background: #0f3d2e; color: #f4e8cb; font-size: 15px; font-weight: 700;
+  }
+  .a2btn.ok { background: #2f6b4f; color: #eaf5ee; }
+
+  /* الأذان */
+  .acard { margin: 16px; padding: 20px 18px; border-radius: 20px; background: linear-gradient(160deg,#12503c,#08281f); border: 1px solid rgba(217,183,117,.35); }
+  .a-title { font-size: 19px; font-weight: 800; color: #f7ecd0; text-align: center; }
+  .a-sub { font-size: 13px; color: #c9bda0; text-align: center; margin-top: 4px; }
+  .abar { height: 8px; border-radius: 6px; background: rgba(255,255,255,.14); margin: 20px 0 8px; overflow: hidden; }
+  .afill { height: 100%; width: 0%; background: #d9b775; border-radius: 6px; }
+  .atimes { display: flex; justify-content: space-between; font-size: 12px; color: #b8c6ba; }
+  .abtn { width: 100%; margin-top: 16px; padding: 15px; border: 0; border-radius: 14px; background: #d9b775; color: #10301f; font-size: 17px; font-weight: 800; }
+  .asrc { margin: 4px 18px 26px; font-size: 12px; color: #9fb0a4; line-height: 1.9; text-align: center; }
+
+  #toast {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: rgba(12,44,33,.97); color: #f6ead0; padding: 12px 20px;
+    border-radius: 14px; font-size: 14px; opacity: 0; pointer-events: none;
+    transition: opacity .25s, transform .25s; max-width: 86%; text-align: center;
+    border: 1px solid rgba(217,183,117,.4); z-index: 60;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <img src="kaaba.jpg" alt="الكعبة المشرفة">
+  <div class="shade"></div>
+  <div class="sp-txt">
+    <div class="sp-name">حسين أيمن — أخصائي نفسي إكلينكي</div>
+    <div class="sp-app">أنيس</div>
+    <div class="sp-line"></div>
+    <div class="sp-sub">أنيس المسلم — رفيقك في كل حال</div>
+  </div>
+</div>
+
+<div id="app"></div>
+<div id="toast"></div>
+
+<script src="data/sad.js"></script>
+<script src="data/cards.js"></script>
+<script src="data/kids.js"></script>
+<script src="data/family.js"></script>
+<script src="data/young.js"></script>
+<script src="data/ramadan.js"></script>
+<script src="data/adhan.js"></script>
+<script src="data/rizq.js"></script>
+<script src="data/adhkar.js"></script>
+<script src="data/extra.js"></script>
+<script src="js/library.js"></script>
+<script src="js/adhkar-view.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/walls2.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
