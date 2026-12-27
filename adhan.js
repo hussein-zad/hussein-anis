@@ -5,7 +5,7 @@
   if (window.ISL_ADHAN) return;
 
   var RADIO_URL = "https://stream.radiojar.com/8s5u5tpdtwzuv";
-  var ADHAN_URL = "https://hussein-zad.github.io/hussein-anis/adhan.mp3";
+  var ADHAN_URL = "adhan.mp3"; /* ملف أنيس المحلي — يشتغل أوفلاين من جوّه التطبيق */
   var NAMES = ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"];
   var PRAYERS = [0, 2, 3, 4, 5]; /* الشروق مش أذان */
 
@@ -273,7 +273,7 @@
 
     wrap.appendChild(el("h2", "isl-h2", "الأذان ومواقيت الصلاة"));
     wrap.appendChild(el("div", "isl-intro",
-      "المواقيت بحساب الطريقة المصرية لمدينة " + (ni ? ni.city : city.n) + "."));
+      "المواقيت بحساب الطريقة المصرية لمدينة " + (ni ? ni.city : city.n) + ". الأذان بصوت الشيخ نصر الدين طوبار."));
 
     var nextBox = el("div", "ad-next");
     nextBox.appendChild(el("div", "ad-next-l", "الأذان القادم"));
@@ -291,11 +291,34 @@
     });
     wrap.appendChild(table);
 
+    /* التشغيل */
+    var playRow = el("div", "isl-acts");
+    var play = el("button", "isl-btn", "▶ اسمع الأذان");
+    play.onclick = function () {
+      if (window.ISL) ISL.audio.toggle(ADHAN_URL, "الأذان — الشيخ نصر الدين طوبار", null, -1);
+    };
+    playRow.appendChild(play);
+    wrap.appendChild(playRow);
 
+    /* التبديل */
+    var on = ni ? !!ni.enabled : true;
+    var toggleRow = el("div", "ad-switch");
+    var label = el("div", "ad-switch-l", "الأذان وقت الصلاة");
+    var btn = el("button", "ad-toggle" + (on ? " on" : ""), on ? "شغال" : "متوقف");
+    btn.onclick = function () {
+      on = !on;
+      btn.textContent = on ? "شغال" : "متوقف";
+      btn.classList.toggle("on", on);
+      var n = native();
+      if (n && n.adhanEnable) n.adhanEnable(on);
+    };
+    toggleRow.appendChild(label);
+    toggleRow.appendChild(btn);
+    wrap.appendChild(toggleRow);
 
     if (!ni) {
       wrap.appendChild(el("div", "isl-note",
-        "المواقيت معروضة هنا. صوت الأذان مشغّل في تطبيق زَاد."));
+        "التشغيل في الخلفية (والأذان بيشتغل والتطبيق مقفول) محتاج تطبيق الأندرويد. من المتصفح تقدر تسمع الأذان هنا، وتشوف المواقيت."));
     } else {
       var bat = el("button", "isl-btn ghost", "خلّي التطبيق ميوقفش في الخلفية");
       bat.onclick = function () { if (native() && native().adhanBatteryExempt) native().adhanBatteryExempt(); };
