@@ -531,7 +531,9 @@
     if (h === "qibla") { root.appendChild(window.qiblaView ? window.qiblaView() : el("div", "view")); return; }
     if (h === "adhkar") { root.appendChild(window.adhkarView ? window.adhkarView() : el("div", "view")); return; }
     if (h.indexOf("adhkar-g") === 0) {
-      root.appendChild(window.adhkarGroupView ? window.adhkarGroupView(parseInt(h.slice(9), 10) || 0) : el("div", "view"));
+      var gi = parseInt(h.substring(8), 10);
+      if (isNaN(gi)) gi = 0;
+      root.appendChild(window.adhkarGroupView ? window.adhkarGroupView(gi) : el("div", "view"));
       return;
     }
     if (h === "library") { root.appendChild(window.libraryView ? window.libraryView() : el("div", "view")); return; }
