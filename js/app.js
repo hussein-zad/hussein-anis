@@ -104,6 +104,10 @@
     { k: "cards", t: "خلفيات وصور", d: "مواعظ وحكم وآيات تتحفظ على الموبايل", ic: "❖" },
     { k: "wall", t: "خلفيات إسلامية", d: "خلفيات مرسومة لشاشة الموبايل", ic: "☾" },
     { k: "adhkar", t: "الأذكار", d: "صباح ومساء ونوم، بالسور كاملة", ic: "❁" },
+    { k: "mahmoum", t: "للمهموم والحزين", d: "الهم، الرزق، الأولاد، السعي، فقد طفل — بآيات وقصص الأنبياء", ic: "♥" },
+    { k: "hisn", t: "حصن المسلم", d: "١٣٢ بابًا بنصّها وعددها وصوتها", ic: "❁" },
+    { k: "surahs", t: "السور كاملة", d: "الإخلاص ٣ مرات، والفلق، والناس — مكتوبة ومسموعة", ic: "☪" },
+    { k: "anasheed", t: "تواشيح وإنشاد", d: "النقشبندي وطوبار — تسجيلاتهم الأصلية", ic: "♪" },
     { k: "sad", t: "الحزن والهم والضيق", d: "أدعية الهم والكرب والخوف والحيرة", ic: "♥" },
     { k: "rizq", t: "الرزق والأولاد والسعي", d: "لما الرزق يضيق أو السعي ما يجيبش نتيجة", ic: "◈" },
     { k: "kids", t: "الأطفال والتربية الإسلامية", d: "الصلاة خطوة بخطوة، أذكار، أخلاق، قصص", ic: "☘" },
@@ -444,6 +448,24 @@
     ctx.restore();
   }
 
+  /* ---------- غلاف صفحات الأذكار الموسّعة ---------- */
+  function islView(node) {
+    var w = el("div", "view");
+    if (!(node && node.querySelector && node.querySelector(".isl-back"))) {
+      var bar = el("div", "isl-anis-bar");
+      var b = el("button", "back", "‹");
+      b.onclick = function () { location.hash = ""; };
+      bar.appendChild(b);
+      w.appendChild(bar);
+    }
+    if (node && node.classList) node.classList.add("isl-dark");
+    if (node) w.appendChild(node);
+    return w;
+  }
+  if (window.ISL) {
+    ISL.bindChapter(function (id) { location.hash = id ? "hisn-" + id : "hisn"; });
+  }
+
   /* ---------- التوجيه ---------- */
   function render() {
     var h = (location.hash || "").replace("#", "");
@@ -470,6 +492,11 @@
       return;
     }
     if (h === "adhan") { root.appendChild(window.adhanView ? window.adhanView() : el("div", "view")); return; }
+    if (h === "mahmoum") { root.appendChild(islView(ISL.ui.mahmoum())); return; }
+    if (h === "hisn") { root.appendChild(islView(ISL.ui.hisnIndex())); return; }
+    if (h.indexOf("hisn-") === 0) { root.appendChild(islView(ISL.ui.hisnChapter(parseInt(h.slice(5), 10) || 0))); return; }
+    if (h === "surahs") { root.appendChild(islView(ISL.ui.surahs())); return; }
+    if (h === "anasheed") { root.appendChild(islView(ISL.ui.anasheed())); return; }
     if (D[h]) { root.appendChild(sectionView(h)); return; }
     root.appendChild(homeView());
   }
