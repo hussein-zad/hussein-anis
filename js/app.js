@@ -121,6 +121,42 @@
     { k: "adhan", t: "الأذان", d: "أذان المسجد الحرام بدون نت", ic: "♪" }
   ];
 
+  /* ---------- أذكار الصباح والمساء: أول حاجة في الرئيسية ---------- */
+  function playAdhkarGroup(gi) {
+    var D = window.DATA.adhkar, g = D.groups[gi], list = [];
+    var map = window.ANIS_ADHKAR_AUDIO || {};
+    g.items.forEach(function (it, ii) {
+      var u = map[gi + "-" + ii];
+      if (u) list.push({ url: u, title: it.t || g.t });
+    });
+    if (!list.length) { if (window.ISL) ISL.helpers.toast("الصوت مش متاح"); return; }
+    if (window.ISL) ISL.audio.playList(list, 0);
+  }
+
+  function adhkarHero() {
+    var wrap = el("div", "adhkar-hero");
+    var cards = [[0, "أذكار الصباح", "☀"], [1, "أذكار المساء", "☾"]];
+    cards.forEach(function (x) {
+      var gi = x[0];
+      var pr = window.adhkarProgress ? window.adhkarProgress(gi) : { done: 0, total: 0, pct: 0 };
+      var c = el("div", "ah-card");
+      c.onclick = function () { location.hash = "adhkar-g" + gi; };
+      c.appendChild(el("div", "ah-ic", x[2]));
+      c.appendChild(el("div", "ah-t", x[1]));
+      c.appendChild(el("div", "ah-p", pr.done + " / " + pr.total));
+      var bar = el("div", "ah-bar");
+      var fill = el("div", "ah-fill");
+      fill.style.width = pr.pct + "%";
+      bar.appendChild(fill);
+      c.appendChild(bar);
+      var pb = el("button", "ah-play", "▶ اسمع");
+      pb.onclick = function (ev) { if (ev) ev.stopPropagation(); playAdhkarGroup(gi); };
+      c.appendChild(pb);
+      wrap.appendChild(c);
+    });
+    return wrap;
+  }
+
   function homeView() {
     var wrap = el("div", "view home");
     var hero = el("div", "hero");
@@ -139,6 +175,14 @@
     quote.appendChild(el("div", "hq-t", "«أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»"));
     quote.appendChild(el("div", "hq-s", "الرعد ٢٨"));
     wrap.appendChild(quote);
+
+    if (window.ISL_ADHAN) {
+      var strip = ISL_ADHAN.strip();
+      strip.onclick = function () { location.hash = "adhan"; };
+      wrap.appendChild(strip);
+    }
+
+    wrap.appendChild(adhkarHero());
 
     var g = el("div", "grid");
     SECTIONS.forEach(function (s) {
@@ -486,12 +530,19 @@
     }
     if (h === "qibla") { root.appendChild(window.qiblaView ? window.qiblaView() : el("div", "view")); return; }
     if (h === "adhkar") { root.appendChild(window.adhkarView ? window.adhkarView() : el("div", "view")); return; }
+    if (h.indexOf("adhkar-g") === 0) {
+      root.appendChild(window.adhkarGroupView ? window.adhkarGroupView(parseInt(h.slice(9), 10) || 0) : el("div", "view"));
+      return;
+    }
     if (h === "library") { root.appendChild(window.libraryView ? window.libraryView() : el("div", "view")); return; }
     if (h.indexOf("book-") === 0) {
       root.appendChild(window.bookView ? window.bookView(h.slice(5)) : el("div", "view"));
       return;
     }
-    if (h === "adhan") { root.appendChild(window.adhanView ? window.adhanView() : el("div", "view")); return; }
+    if (h === "adhan") {
+      root.appendChild(window.ISL_ADHAN ? islView(ISL_ADHAN.view()) : el("div", "view"));
+      return;
+    }
     if (h === "mahmoum") { root.appendChild(islView(ISL.ui.mahmoum())); return; }
     if (h === "hisn") { root.appendChild(islView(ISL.ui.hisnIndex())); return; }
     if (h.indexOf("hisn-") === 0) { root.appendChild(islView(ISL.ui.hisnChapter(parseInt(h.slice(5), 10) || 0))); return; }
