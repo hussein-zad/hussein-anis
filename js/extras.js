@@ -508,87 +508,19 @@
     return wrap;
   };
 
-  /* ================= الأذان ================= */
+  /* ================= المواقيت (من غير صوت أذان) ================= */
   window.adhanView = function () {
+    if (window.ISL_ADHAN) return window.ISL_ADHAN.view();
     var wrap = el("div", "view");
     var h = el("div", "hdr");
     var b = el("button", "back", "‹");
     b.onclick = function () { location.hash = ""; };
     h.appendChild(b);
     var t = el("div", "hdr-t");
-    t.appendChild(el("div", "hdr-h", "الأذان"));
-    t.appendChild(el("div", "hdr-s", "المسجد الحرام — بدون إنترنت"));
+    t.appendChild(el("div", "hdr-h", "مواقيت الصلاة"));
     h.appendChild(t);
     wrap.appendChild(h);
-
-    var A = window.ANIS_ADHAN || {};
-    if (!A.src) {
-      wrap.appendChild(el("div", "intro", "قسم الأذان لسه مش جاهز."));
-      return wrap;
-    }
-
-    wrap.appendChild(el("div", "intro", A.note || ""));
-
-    var card = el("div", "acard");
-    card.appendChild(el("div", "a-title", A.n || "الأذان"));
-    card.appendChild(el("div", "a-sub", A.sub || ""));
-
-    var au = document.createElement("audio");
-    au.preload = "auto";
-    au.src = A.src;
-    card.appendChild(au);
-
-    var bar = el("div", "abar");
-    var fill = el("div", "afill");
-    bar.appendChild(fill);
-    card.appendChild(bar);
-
-    var times = el("div", "atimes");
-    var cur = el("span", "t-cur", "0:00");
-    var tot = el("span", "t-tot", "0:00");
-    times.appendChild(cur);
-    times.appendChild(tot);
-    card.appendChild(times);
-
-    var btn = el("button", "abtn", "▶  شغّل الأذان");
-    card.appendChild(btn);
-    wrap.appendChild(card);
-
-    var src = el("div", "asrc", A.credit || "");
-    wrap.appendChild(src);
-
-    function fmt(s) {
-      if (!isFinite(s)) s = 0;
-      var m = Math.floor(s / 60), x = Math.floor(s % 60);
-      return m + ":" + (x < 10 ? "0" : "") + x;
-    }
-    au.addEventListener("loadedmetadata", function () { tot.textContent = fmt(au.duration); });
-    au.addEventListener("timeupdate", function () {
-      var p = au.duration ? (au.currentTime / au.duration) * 100 : 0;
-      fill.style.width = p + "%";
-      cur.textContent = fmt(au.currentTime);
-    });
-    au.addEventListener("ended", function () {
-      btn.textContent = "▶  شغّل الأذان";
-      fill.style.width = "0%";
-      cur.textContent = "0:00";
-      au.currentTime = 0;
-    });
-    btn.onclick = function () {
-      if (au.paused) {
-        au.play();
-        btn.textContent = "❚❚  وقف الأذان";
-      } else {
-        au.pause();
-        btn.textContent = "▶  شغّل الأذان";
-      }
-    };
-    bar.onclick = function (e) {
-      var r = bar.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width;
-      if (au.duration) { au.currentTime = Math.max(0, Math.min(1, x)) * au.duration; }
-    };
-    window.anisOnLeave = function () { try { au.pause(); } catch (e) {} };
+    wrap.appendChild(el("div", "intro", "المواقيت لسه مش جاهزة."));
     return wrap;
   };
 })();

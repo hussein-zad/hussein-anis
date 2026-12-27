@@ -4,6 +4,7 @@
   "use strict";
   if (window.ISL_ADHAN) return;
 
+  var RADIO_URL = "https://stream.radiojar.com/8s5u5tpdtwzuv";
   var ADHAN_URL = "https://hussein-zad.github.io/hussein-anis/adhan.mp3";
   var NAMES = ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"];
   var PRAYERS = [0, 2, 3, 4, 5]; /* الشروق مش أذان */
@@ -272,7 +273,7 @@
 
     wrap.appendChild(el("h2", "isl-h2", "الأذان ومواقيت الصلاة"));
     wrap.appendChild(el("div", "isl-intro",
-      "المواقيت بحساب الطريقة المصرية لمدينة " + (ni ? ni.city : city.n) + ". الأذان بصوت الشيخ نصر الدين طوبار."));
+      "المواقيت بحساب الطريقة المصرية لمدينة " + (ni ? ni.city : city.n) + "."));
 
     var nextBox = el("div", "ad-next");
     nextBox.appendChild(el("div", "ad-next-l", "الأذان القادم"));
@@ -290,34 +291,11 @@
     });
     wrap.appendChild(table);
 
-    /* التشغيل */
-    var playRow = el("div", "isl-acts");
-    var play = el("button", "isl-btn", "▶ اسمع الأذان");
-    play.onclick = function () {
-      if (window.ISL) ISL.audio.toggle(ADHAN_URL, "أذان بصوت الشيخ نصر الدين طوبار", null, -1);
-    };
-    playRow.appendChild(play);
-    wrap.appendChild(playRow);
 
-    /* التبديل */
-    var on = ni ? !!ni.enabled : true;
-    var toggleRow = el("div", "ad-switch");
-    var label = el("div", "ad-switch-l", "الأذان وقت الصلاة");
-    var btn = el("button", "ad-toggle" + (on ? " on" : ""), on ? "شغال" : "متوقف");
-    btn.onclick = function () {
-      on = !on;
-      btn.textContent = on ? "شغال" : "متوقف";
-      btn.classList.toggle("on", on);
-      var n = native();
-      if (n && n.adhanEnable) n.adhanEnable(on);
-    };
-    toggleRow.appendChild(label);
-    toggleRow.appendChild(btn);
-    wrap.appendChild(toggleRow);
 
     if (!ni) {
       wrap.appendChild(el("div", "isl-note",
-        "التشغيل في الخلفية (والأذان بيشتغل والتطبيق مقفول) محتاج تطبيق الأندرويد. من المتصفح تقدر تسمع الأذان هنا، وتشوف المواقيت."));
+        "المواقيت معروضة هنا. صوت الأذان مشغّل في تطبيق زَاد."));
     } else {
       var bat = el("button", "isl-btn ghost", "خلّي التطبيق ميوقفش في الخلفية");
       bat.onclick = function () { if (native() && native().adhanBatteryExempt) native().adhanBatteryExempt(); };
@@ -378,6 +356,30 @@
 
     wrap.appendChild(el("div", "isl-note",
       "المواقيت حساب فلكي للطريقة المصرية (الفجر ١٩.٥° — العشاء ١٧.٥°). لو مسجدك بيختلف بدقيقة أو دقيقتين، اتبع أذان مسجدك."));
+
+    /* إذاعة القرآن الكريم — الاستثناء الوحيد اللي محتاج نت */
+    var radioRow = el("div", "isl-acts");
+    var radioBtn = el("button", "isl-btn", "📻 إذاعة القرآن الكريم");
+    radioBtn.onclick = function () {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        if (window.ISL) ISL.helpers.toast("البث محتاج إنترنت");
+        return;
+      }
+      if (window.ISL) ISL.audio.toggle(RADIO_URL, "إذاعة القرآن الكريم من القاهرة");
+    };
+    radioRow.appendChild(radioBtn);
+    wrap.appendChild(radioRow);
+    wrap.appendChild(el("div", "isl-note",
+      "البث المباشر محتاج إنترنت — ده الاستثناء الوحيد في التطبيق، والباقي كله شغال أوفلاين."));
+
+    /* لينك التطبيق التاني */
+    var crossRow = el("div", "isl-acts");
+    var crossBtn = el("button", "isl-btn ghost", "افتح زَاد");
+    crossBtn.onclick = function () { window.location.href = "https://hussein-zad.github.io/"; };
+    crossRow.appendChild(crossBtn);
+    wrap.appendChild(crossRow);
+    wrap.appendChild(el("div", "isl-note", "زَاد: خطة تزكية النفس في ٣٠ يوم، قرآن وأذكار وسبحة ومكتبة إسلامية."));
+
     return wrap;
   }
 
