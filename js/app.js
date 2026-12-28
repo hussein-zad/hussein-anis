@@ -93,7 +93,7 @@
   }
 
   /* ---------- كارت تحميل تطبيق أنيس ---------- */
-  var ANIS_APK = "https://github.com/hussein-zad/hussein-zad.github.io/releases/download/anis-1.23/anis.apk";
+  var ANIS_APK = "https://github.com/hussein-zad/hussein-zad.github.io/releases/download/anis-1.24/anis.apk";
 
   function anisDlCard() {
     var c = el("a", "zad dl");
@@ -109,8 +109,8 @@
     top.appendChild(el("div", "zad-arrow", "\u2193"));
     c.appendChild(top);
     c.appendChild(el("div", "zad-t", "حمّل تطبيق أنيس على الموبايل"));
-    c.appendChild(el("div", "zad-d", "الإصدار ١.٢٣ — أندرويد، شغال من غير إنترنت."));
-    c.appendChild(el("div", "zad-btn", "تحميل التطبيق — الإصدار ١.٢٣"));
+    c.appendChild(el("div", "zad-d", "الإصدار ١.٢٤ — أندرويد، شغال من غير إنترنت."));
+    c.appendChild(el("div", "zad-btn", "تحميل التطبيق — الإصدار ١.٢٤"));
     return c;
   }
 
