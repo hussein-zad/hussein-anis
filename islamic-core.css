@@ -282,9 +282,7 @@
 .apps-x-a{color:#C9A227;font-size:16px}
 
 /* كارت تحميل تطبيق أنيس */
-.zad.dl {
-  background: linear-gradient(135deg, #12503c 0%, #0d3a2b 60%, #0a2e22 100%);
-}
+.zad.dl { background: linear-gradient(135deg, #12503c 0%, #0d3a2b 60%, #0a2e22 100%); }
 .zad.dl .zad-badge { color: #f6e9c8; background: rgba(255,255,255,.16); }
 .zad.dl .zad-arrow { color: #f6e9c8; }
 .zad.dl .zad-t { color: #f6e9c8; }
