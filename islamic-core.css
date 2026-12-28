@@ -265,3 +265,28 @@
   --isl-line: #1d5c48;
   --isl-soft: #b9c9c1;
 }
+
+/* دلوقتي: شارة على كارت الوقت الحالي + سطر توضيحي */
+.ah-tip{font-size:12.5px;color:#6f6d63;margin:0 0 8px;text-align:center}
+.ah-card{position:relative}
+.ah-now{position:absolute;top:8px;left:8px;background:#C9A227;color:#0F3D2E;font-size:11px;
+  font-weight:700;padding:3px 9px;border-radius:999px}
+
+/* كارت «تطبيقات تانية» */
+.apps-x{margin:18px 0 6px;background:#fff;border:1px solid #e6dfcf;border-radius:16px;padding:14px}
+.apps-x-t{font-size:15px;font-weight:700;color:#0F3D2E;margin-bottom:8px}
+.apps-x-b{display:flex;align-items:center;width:100%;background:#FAF8F2;border:1px solid #eee6d6;
+  border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit;color:#0F3D2E;cursor:pointer}
+.apps-x-b:last-child{margin-bottom:0}
+.apps-x-n{flex:1;text-align:right;font-size:14px}
+.apps-x-a{color:#C9A227;font-size:16px}
+
+/* كارت تحميل تطبيق أنيس */
+.zad.dl {
+  background: linear-gradient(135deg, #12503c 0%, #0d3a2b 60%, #0a2e22 100%);
+}
+.zad.dl .zad-badge { color: #f6e9c8; background: rgba(255,255,255,.16); }
+.zad.dl .zad-arrow { color: #f6e9c8; }
+.zad.dl .zad-t { color: #f6e9c8; }
+.zad.dl .zad-d { color: #d9cba8; }
+.zad.dl .zad-btn { background: #e9cf95; color: #0d3a2b; }

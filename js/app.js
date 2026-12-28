@@ -92,6 +92,28 @@
     return c;
   }
 
+  /* ---------- كارت تحميل تطبيق أنيس ---------- */
+  var ANIS_APK = "https://github.com/hussein-zad/hussein-zad.github.io/releases/download/anis-1.22/anis.apk";
+
+  function anisDlCard() {
+    var c = el("a", "zad dl");
+    c.href = ANIS_APK;
+    c.setAttribute("rel", "noopener");
+    c.onclick = function (e) {
+      e.preventDefault();
+      openUrl(ANIS_APK);
+      return false;
+    };
+    var top = el("div", "zad-top");
+    top.appendChild(el("div", "zad-badge", "أنيس"));
+    top.appendChild(el("div", "zad-arrow", "\u2193"));
+    c.appendChild(top);
+    c.appendChild(el("div", "zad-t", "حمّل تطبيق أنيس على الموبايل"));
+    c.appendChild(el("div", "zad-d", "الإصدار ١.٢٢ — أندرويد، شغال من غير إنترنت."));
+    c.appendChild(el("div", "zad-btn", "تحميل التطبيق — الإصدار ١.٢٢"));
+    return c;
+  }
+
   function openUrl(u) {
     try {
       if (window.Android && Android.openUrl) { Android.openUrl(u); return; }
@@ -135,16 +157,43 @@
     if (window.ISL) ISL.audio.playList(list, 0);
   }
 
+  /* الصباح من الفجر للمغرب، والمساء من المغرب للفجر — بمواقيت التطبيق نفسه */
+  function adhkarWindow() {
+    try {
+      var T = (window.ISL_ADHAN && window.ISL_ADHAN.todayTimes) ? window.ISL_ADHAN.todayTimes() : null;
+      if (!T || !T.length) return -1;
+      var f = -1, mg = -1;
+      T.forEach(function (t, i) {
+        if (!t || !t.n) return;
+        if (f < 0 && t.n.indexOf("فجر") >= 0) f = i;
+        if (mg < 0 && t.n.indexOf("مغرب") >= 0) mg = i;
+      });
+      if (f < 0) f = 0;
+      if (mg < 0) mg = 4;
+      if (!T[f] || !T[mg]) return -1;
+      var d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+      return (now >= T[f].min && now < T[mg].min) ? 0 : 1;
+    } catch (e) { return -1; }
+  }
+
   function adhkarHero() {
     var wrap = el("div", "adhkar-hero");
+    var cur = adhkarWindow();
     var cards = [[0, "أذكار الصباح", "☀"], [1, "أذكار المساء", "☾"]];
+    if (cur === 1) cards = [cards[1], cards[0]];
+    if (cur >= 0) {
+      var tip = el("div", "ah-tip", cur === 0 ? "دلوقتي وقت أذكار الصباح (من الفجر للمغرب)" : "دلوقتي وقت أذكار المساء (من المغرب للفجر)");
+      wrap.appendChild(tip);
+    }
     cards.forEach(function (x) {
       var gi = x[0];
       var pr = window.adhkarProgress ? window.adhkarProgress(gi) : { done: 0, total: 0, pct: 0 };
       var c = el("div", "ah-card");
       c.onclick = function () { location.hash = "adhkar-g" + gi; };
+      if (cur >= 0 && gi !== cur) c.style.opacity = "0.55";
       c.appendChild(el("div", "ah-ic", x[2]));
       c.appendChild(el("div", "ah-t", x[1]));
+      if (cur >= 0 && gi === cur) c.appendChild(el("div", "ah-now", "دلوقتي"));
       c.appendChild(el("div", "ah-p", pr.done + " / " + pr.total));
       var bar = el("div", "ah-bar");
       var fill = el("div", "ah-fill");
@@ -157,6 +206,29 @@
       wrap.appendChild(c);
     });
     return wrap;
+  }
+
+  /* ---------- تطبيقات تانية (بتفتح في المتصفح) ---------- */
+  function appsCard() {
+    var APPS = [
+      ["زَاد — رفيقك في رمضان", "https://hussein-zad.github.io/"],
+      ["أذكاري حياتي نجاتي", "https://hussein-zad.github.io/adhkar/"],
+      ["صلاتي حياتي", "https://hussein-zad.github.io/hussein-salahi/"],
+      ["نَفَحات — دعاء عند فتح التليفون", "https://hussein-zad.github.io/dl/nafahat.apk"]
+    ];
+    var w = el("div", "apps-x");
+    w.appendChild(el("div", "apps-x-t", "تطبيقات تانية"));
+    APPS.forEach(function (x) {
+      var b = el("button", "apps-x-b");
+      b.appendChild(el("span", "apps-x-n", x[0]));
+      b.appendChild(el("span", "apps-x-a", "\u2197"));
+      b.onclick = function () {
+        if (window.ZadNative && window.ZadNative.openUrl) { window.ZadNative.openUrl(x[1]); return; }
+        window.open(x[1], "_blank");
+      };
+      w.appendChild(b);
+    });
+    return w;
   }
 
   function homeView() {
@@ -186,6 +258,8 @@
 
     wrap.appendChild(adhkarHero());
 
+    wrap.appendChild(anisDlCard());
+
     var g = el("div", "grid");
     SECTIONS.forEach(function (s) {
       var c = el("a", "card");
@@ -198,6 +272,8 @@
     wrap.appendChild(g);
 
     wrap.appendChild(zadCard(D.ramadan.zad));
+
+    wrap.appendChild(appsCard());
 
     var foot = el("div", "foot");
     foot.appendChild(el("div", "foot-1", "أنيس المسلم"));
